@@ -24,6 +24,10 @@ to your phonebook or block them.
 *(FRITZ!Box is a popular router/modem brand in Germany and other parts of
 Europe, with built-in telephony features.)*
 
+To see incoming Android phone calls in KFritz, set up
+[ScreenRing Phone](#screenring-companion-apps). ScreenRing TV can show the same
+mobile alerts on Google TV and Android TV.
+
 If KFritz is useful to you, [support continued KDE/Linux development through GitHub Sponsors](https://github.com/sponsors/Agundur-KDE).
 
 ## Visuals
@@ -64,7 +68,7 @@ If KFritz is useful to you, [support continued KDE/Linux development through Git
 ## Requirements
 
 - KDE Plasma 6.1+, Qt ≥ 6.7, KDE Frameworks ≥ 6.10, LayerShellQt ≥ 6.1
-- A FRITZ!Box with:
+- For landline alerts through a FRITZ!Box:
   - CallMonitor enabled (see below)
   - TR-064 enabled
   - A user account with phonebook/call-list read permission
@@ -228,56 +232,45 @@ check rejects missing, untranslated or fuzzy entries and invalid formats.
 
 GPL-3.0-or-later
 
-## Incoming Android calls with ScreenRing Phone
+## ScreenRing companion apps
 
-**New in KFritz 0.5.0:** show incoming cellular-call alerts from your Android phone
-on the KDE Plasma desktop, alongside the existing direct FRITZ!Box monitor.
-The phone and desktop must be reachable on your local network. No conversation
-audio is sent and there is no developer cloud account.
+[![ScreenRing Phone on Google Play](https://img.shields.io/badge/ScreenRing%20Phone-Google%20Play-157347?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=de.agundur.screenring.phone)
+[![ScreenRing TV on Google Play](https://img.shields.io/badge/ScreenRing%20TV-Google%20Play-157347?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=de.agundur.screenring)
 
-**[Download ScreenRing Phone APK](https://github.com/Agundur-KDE/ScreenRing-Phone/releases/tag/v0.6.0-alpha.2)**
-· [Setup and screenshots](https://github.com/Agundur-KDE/ScreenRing-Phone#readme)
-· [German setup](https://github.com/Agundur-KDE/ScreenRing-Phone/blob/main/INSTALL.de.md)
-· [Share your experience](https://github.com/Agundur-KDE/ScreenRing-Phone/discussions/1)
+- **ScreenRing Phone** ([Google Play](https://play.google.com/store/apps/details?id=de.agundur.screenring.phone) · [APK release on GitHub](https://github.com/Agundur-KDE/ScreenRing-Phone/releases/tag/v0.6.0-alpha.2)) is a free app for Android 8 or later. It sends incoming mobile call alerts over your home network to **KFritz 0.5.0 or later**, to ScreenRing TV, or to both.
+- **ScreenRing TV** ([Google Play](https://play.google.com/store/apps/details?id=de.agundur.screenring)) shows call alerts over the picture on Google TV and Android TV. It receives mobile alerts directly from ScreenRing Phone and can receive landline alerts directly from a FRITZ!Box.
 
-Already using the Android companion? Tell us what worked and what did not in the
-linked discussion. App/KFritz versions and general device/software details help;
-never post real caller data, pairing keys or unredacted screenshots. Reports are
-voluntary feedback, not installation tracking or an endorsement requirement.
+Each receiver has its own pairing key. KFritz can monitor FRITZ!Box landline
+calls on its own. For mobile alerts, the phone and its receivers only need to
+reach each other on your home network.
 
-The Android companion is a separately distributed signed **alpha**. It is not
-bundled into the Linux package. KFritz **0.4.1 and earlier do not contain this
-receiver**; install KFritz 0.5.0 or newer first. The Android application source is
-not included here. KFritz itself remains GPL-3.0-or-later.
+The [illustrated English setup guide](https://www.agundur.de/projects/android-phone-call-alerts-tv-kde-fritzbox.html)
+covers all four setups and troubleshooting. You can also
+[share your experience](https://github.com/Agundur-KDE/ScreenRing-Phone/discussions/1).
+App and KFritz versions and general device details are useful. Keep caller data,
+pairing keys and unredacted screenshots private.
 
 ### Pair your phone
 
 1. In KFritz **Settings → Mobile calls**, enable reception, generate a pairing
    key and save. Reception is disabled by default.
-2. In ScreenRing Phone, enable the **KFritz/desktop** destination and enter your
+2. In ScreenRing Phone, enable **Send call alerts to KFritz** and enter your
    computer's local IP address, port (default **10123**) and the pairing key.
-3. Grant Android phone-state permission, start forwarding and send a **test**.
-   Keep the computer running and reachable. If a firewall blocks the connection,
-   allow the configured TCP port only on your trusted home-network zone.
+3. Tap **Save and forward calls** and grant Android phone-state permission.
+   Call your phone from a second phone and check for the alert on the KDE
+   desktop. If a firewall blocks the connection, allow the configured TCP
+   port only on your trusted home network.
 
-Caller number and local contact name are optional and encrypted in transit.
-Without those permissions, KFritz receives a generic incoming-phone alert.
-Mobile calls use their own source in recent history, normal notifications/OSD
-and configured blocklists when a number is available. Repeated updates do not
-create duplicate history entries. This feature cannot answer or hang up calls.
+The Google Play version of ScreenRing Phone sends alerts without caller
+numbers, contact names or call audio. Mobile alerts have their own source in
+KFritz history and use Plasma notifications and the optional on-screen display.
+You answer and end calls on your phone.
 
-The pairing key is private; do not paste it into public issues or screenshots.
-Name, number and phone label are encrypted; device/call identifiers and event
-kind remain visible in protocol headers. The receiver uses bounded connections,
-fresh challenges and message-bound authenticated acknowledgements. Older peers
-replying with bare `OK` are incompatible; update both endpoints together.
+### Protocol and development checks
 
-FRITZ!Box landline monitoring does **not** require ScreenRing Phone. The phone
-can also pair independently with ScreenRing TV, a separate planned Google Play
-app; KFritz is the desktop receiver, not a required relay for TV.
-
-See [protocol details](docs/screenring-protocol.md). OpenSSL Crypto is an additional
-build dependency. Development checks:
+See the [ScreenRing protocol documentation](docs/screenring-protocol.md) for
+the encrypted payload, visible headers and authenticated acknowledgements.
+OpenSSL Crypto is a build dependency for the receiver.
 
 ```sh
 cmake -S . -B build -DBUILD_TESTING=ON
