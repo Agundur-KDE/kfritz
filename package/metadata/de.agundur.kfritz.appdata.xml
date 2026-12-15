@@ -30,6 +30,11 @@
         <id>plasma-applet-de.agundur.kfritz</id>
     </provides>
     <releases>
+        <release version="0.5.1" date="2026-12-15">
+            <description>
+                <p>Display encrypted caller ID from compatible ScreenRing Phone builds in a separate notification and call-history entry. Caller details stay independent of ringing, answer, and end events.</p>
+            </description>
+        </release>
         <release version="0.5.0" date="2026-11-22">
             <description>
                 <p>Optional encrypted incoming mobile-call alerts from the separately downloaded ScreenRing Phone Android companion. Includes receiver pairing settings, authenticated acknowledgements, caller details and integration with existing notifications, OSD and blocklists. Direct FRITZ!Box monitoring remains independent.</p>

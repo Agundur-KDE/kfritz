@@ -390,5 +390,13 @@ msgstr "Мобильный звонок · %1"
 msgid "Phone connected"
 msgstr "Телефон подключён"
 
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "Caller ID · %1"
+msgstr "Номер звонящего · %1"
+
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
 #~ msgid "Call back %1"
 #~ msgstr "Перезвонить %1"

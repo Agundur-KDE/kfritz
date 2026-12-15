@@ -389,5 +389,13 @@ msgstr "Llamada móvil · %1"
 msgid "Phone connected"
 msgstr "Teléfono conectado"
 
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "Caller ID · %1"
+msgstr "Identificación del llamante · %1"
+
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
 #~ msgid "Call back %1"
 #~ msgstr "Devolver llamada a %1"

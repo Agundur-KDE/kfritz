@@ -43,6 +43,13 @@ CONNECT messages update its lease and metadata, not its notification/history cou
 END ends only that call. TEST shows a connection preview and never pauses playback.
 No audio is part of the protocol.
 
+KFritz 0.5.1 also accepts `CALLER_ID` in encrypted v2 packets. It carries the
+screened number and optional contact name under a separate event identifier.
+Keep this identifier independent of call-state IDs. An identity can be
+displayed and deduplicated independently. It never creates or updates a
+ringing call and its delivery has no effect on existing call leases. Older
+receivers may reject it while continuing to accept general call-state messages.
+
 The outer HMAC-SHA256 uses the decoded pairing key and authenticates:
 
 ```

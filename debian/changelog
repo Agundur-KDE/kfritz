@@ -1,3 +1,10 @@
+kfritz (0.5.1-1) unstable; urgency=medium
+
+  * Display encrypted ScreenRing caller ID separately from call status.
+  * Retain compatibility with existing mobile alerts and pairing.
+
+ -- Agundur <info@agundur.de>  Tue, 15 Dec 2026 16:52:00 +0100
+
 kfritz (0.5.0-1) unstable; urgency=medium
 
   * Add optional encrypted ScreenRing Phone reception with per-receiver pairing

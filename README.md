@@ -261,10 +261,11 @@ pairing keys and unredacted screenshots private.
    desktop. If a firewall blocks the connection, allow the configured TCP
    port only on your trusted home network.
 
-The Google Play version of ScreenRing Phone sends alerts without caller
-numbers, contact names or call audio. Mobile alerts have their own source in
-KFritz history and use Plasma notifications and the optional on-screen display.
-You answer and end calls on your phone.
+Mobile alerts have their own source in KFritz history and use Plasma
+notifications and the optional on-screen display. KFritz 0.5.1 also supports
+separate caller ID notifications and history entries from ScreenRing Phone
+builds with the optional Android caller ID feature. Existing phone builds
+continue to work with the same pairing. You answer and end calls on your phone.
 
 ### Protocol and development checks
 

@@ -388,5 +388,13 @@ msgstr "Mobiele oproep · %1"
 msgid "Phone connected"
 msgstr "Telefoon verbonden"
 
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "Caller ID · %1"
+msgstr "Nummerherkenning · %1"
+
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
 #~ msgid "Call back %1"
 #~ msgstr "Terugbellen: %1"

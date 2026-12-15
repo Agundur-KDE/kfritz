@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kfritz\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 12:48+0100\n"
+"POT-Creation-Date: 2026-12-15 16:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -159,11 +159,11 @@ msgstr ""
 msgid "Add a phonebook"
 msgstr ""
 
-#: package/contents/ui/configPhoneBook.qml:184 package/contents/ui/main.qml:450
+#: package/contents/ui/configPhoneBook.qml:184 package/contents/ui/main.qml:447
 msgid "Add to Contacts"
 msgstr ""
 
-#: package/contents/ui/configPhoneBook.qml:190 package/contents/ui/main.qml:465
+#: package/contents/ui/configPhoneBook.qml:190 package/contents/ui/main.qml:462
 msgid "Add to Blocklist"
 msgstr ""
 
@@ -234,73 +234,73 @@ msgstr ""
 msgid "All phones must be paired again with the new key."
 msgstr ""
 
-#: package/contents/ui/main.qml:172
+#: package/contents/ui/main.qml:174
 msgid "Clear call history?"
 msgstr ""
 
-#: package/contents/ui/main.qml:173
+#: package/contents/ui/main.qml:175
 msgid ""
 "This only clears the list shown here — it does not delete anything on the "
 "FritzBox itself."
 msgstr ""
 
-#: package/contents/ui/main.qml:178
+#: package/contents/ui/main.qml:180
 msgid "Clear"
 msgstr ""
 
-#: package/contents/ui/main.qml:224 package/contents/ui/main.qml:331
+#: package/contents/ui/main.qml:226 package/contents/ui/main.qml:328
 msgid "Recent Calls"
 msgstr ""
 
-#: package/contents/ui/main.qml:315
+#: package/contents/ui/main.qml:319
 msgid "No calls yet"
 msgstr ""
 
-#: package/contents/ui/main.qml:378
+#: package/contents/ui/main.qml:375
 msgid "Call Monitor connected"
 msgstr ""
 
-#: package/contents/ui/main.qml:378
+#: package/contents/ui/main.qml:375
 msgid "Call Monitor disconnected"
 msgstr ""
 
-#: package/contents/ui/main.qml:391
+#: package/contents/ui/main.qml:388
 msgid "Check for missed calls"
 msgstr ""
 
-#: package/contents/ui/main.qml:405
+#: package/contents/ui/main.qml:402
 msgid "Clear call history"
 msgstr ""
 
-#: package/contents/ui/main.qml:415
+#: package/contents/ui/main.qml:412
 msgid "Dial: #96*5* to enable the CallMonitor on your Fritz!Box"
 msgstr ""
 
-#: package/contents/ui/main.qml:428
+#: package/contents/ui/main.qml:425
 msgid "Unknown number: %1"
 msgstr ""
 
-#: package/contents/ui/main.qml:437
+#: package/contents/ui/main.qml:434
 msgid "Name"
 msgstr ""
 
-#: package/contents/ui/main.qml:446
+#: package/contents/ui/main.qml:443
 msgid "Private"
 msgstr ""
 
-#: package/contents/ui/main.qml:446
+#: package/contents/ui/main.qml:443
 msgid "Mobile"
 msgstr ""
 
-#: package/contents/ui/main.qml:446
+#: package/contents/ui/main.qml:443
 msgid "Business"
 msgstr ""
 
-#: package/contents/ui/main.qml:469
+#: package/contents/ui/main.qml:466
 msgid "Blocked"
 msgstr ""
 
-#: package/contents/ui/main.qml:480
+#: package/contents/ui/main.qml:477
 msgid ""
 "Could not reach the FritzBox — entry was not added. Check your connection "
 "and try again."
@@ -337,19 +337,19 @@ msgstr ""
 msgid "Incoming call"
 msgstr ""
 
-#: package/plugin/MobileCallReceiver.cpp:17
+#: package/plugin/MobileCallReceiver.cpp:19
 msgid "Receiving mobile calls on port %1"
 msgstr ""
 
-#: package/plugin/MobileCallReceiver.cpp:18
+#: package/plugin/MobileCallReceiver.cpp:20
 msgid "Enter a valid pairing key"
 msgstr ""
 
-#: package/plugin/MobileCallReceiver.cpp:19
+#: package/plugin/MobileCallReceiver.cpp:21
 msgid "Could not open the mobile call port"
 msgstr ""
 
-#: package/plugin/MobileCallReceiver.cpp:20
+#: package/plugin/MobileCallReceiver.cpp:22
 msgid "Mobile call reception is disabled"
 msgstr ""
 
@@ -370,6 +370,14 @@ msgstr ""
 msgid "Mobile call · %1"
 msgstr ""
 
-#: package/plugin/KFritzCorePlugin.cpp:423
+#: package/plugin/KFritzCorePlugin.cpp:425
 msgid "Phone connected"
+msgstr ""
+
+#: package/plugin/KFritzCorePlugin.cpp:432
+msgid "Caller ID · %1"
+msgstr ""
+
+#: package/plugin/KFritzCorePlugin.cpp:445
+msgid "%1 (%2)"
 msgstr ""
