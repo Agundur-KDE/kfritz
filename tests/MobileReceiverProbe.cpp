@@ -41,6 +41,9 @@ int main(int argc,char **argv) {
         if(visible==id)show(name,number,label);
         QTextStream(stdout)<<"UPDATE name_present="<<!name.isEmpty()<<" number_present="<<!number.isEmpty()<<Qt::endl;
     });
+    QObject::connect(&receiver,&MobileCallReceiver::callerIdentified,&app,[](const QString &,const QString &name,const QString &number,const QString &) {
+        QTextStream(stdout)<<"CALLER_ID name_present="<<!name.isEmpty()<<" number_present="<<!number.isEmpty()<<Qt::endl;
+    });
     QObject::connect(&receiver,&MobileCallReceiver::testMessage,&app,[&](const QString &label) {
         show(i18n("Phone connected"),{},label);QTextStream(stdout)<<"TEST accepted"<<Qt::endl;
     });

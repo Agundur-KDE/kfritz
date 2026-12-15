@@ -46,7 +46,9 @@ std::optional<MobileMessage> MobileProtocol::verify(const QString &key, const QB
     REQUIRE(fields.size() == 6 && (fields[0] == "v1" || fields[0] == "v2"));
     static const QRegularExpression id(QStringLiteral("^[A-Za-z0-9-]{1,64}$"));
     REQUIRE(id.match(QString::fromLatin1(fields[1])).hasMatch() && id.match(QString::fromLatin1(fields[3])).hasMatch());
-    REQUIRE(fields[2] == "RING" || fields[2] == "CONNECT" || fields[2] == "END" || fields[2] == "TEST");
+    const bool identity=fields[2] == "CALLER_ID";
+    REQUIRE(fields[2] == "RING" || fields[2] == "CONNECT" || fields[2] == "END" || fields[2] == "TEST"
+            || (identity && fields[0] == "v2"));
     REQUIRE(validKey(QString::fromLatin1(fields[5])));
     const QByteArray secret = QByteArray::fromHex(key.toLatin1());
     const QByteArray payload = line.left(line.lastIndexOf('\t'));
@@ -76,6 +78,8 @@ std::optional<MobileMessage> MobileProtocol::verify(const QString &key, const QB
     const auto caller=plain.split('\n'); REQUIRE(caller.size()==3);
     const auto label=text(caller[0],60,false), name=text(caller[1],120), number=text(caller[2],64);
     REQUIRE(label && name && number);
+    static const QRegularExpression callerNumber(QStringLiteral("^[+*#0-9]{1,64}$"));
+    REQUIRE(!identity || callerNumber.match(*number).hasMatch());
     result.label=*label;result.name=*name;result.number=*number;
     return result;
 }

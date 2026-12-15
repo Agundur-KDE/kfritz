@@ -425,3 +425,24 @@ void KFritzCorePlugin::showMobileTest(const QString &label)
     notification->setTitle(i18nd("plasma_applet_de.agundur.kfritz","Phone connected")); notification->setText(label.toHtmlEscaped());
     notification->setIconName(QStringLiteral("smartphone")); notification->sendEvent();
 }
+void KFritzCorePlugin::showMobileCallerId(const QString &id, const QString &name, const QString &number, const QString &label)
+{
+    const QString contact = name.isEmpty() ? resolveName(number) : name;
+    const QString resolved = contact.isEmpty() ? number : contact;
+    const QString source = i18nd("plasma_applet_de.agundur.kfritz", "Caller ID · %1", label);
+    const bool blocked = isBlocked(number);
+    if (m_recentCallsModel) {
+        m_recentCallsModel->addCall(resolved, number, QDateTime::currentDateTime().toString(QStringLiteral("hh:mm:ss")),
+                                    blocked, QStringLiteral("identity/") + id, source);
+        Q_EMIT recentCallsChanged();
+    }
+    if (blocked) return;
+
+    auto *notification = new KNotification(QStringLiteral("callReceived"), KNotification::CloseOnTimeout);
+    notification->setComponentName(QStringLiteral("kfritz"));
+    notification->setTitle(source);
+    notification->setText(contact.isEmpty() ? number.toHtmlEscaped()
+                                           : i18nd("plasma_applet_de.agundur.kfritz", "%1 (%2)", contact.toHtmlEscaped(), number.toHtmlEscaped()));
+    notification->setIconName(QStringLiteral("smartphone"));
+    notification->sendEvent();
+}

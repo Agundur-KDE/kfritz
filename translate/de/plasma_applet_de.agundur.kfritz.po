@@ -391,5 +391,9 @@ msgstr "Handyanruf · %1"
 msgid "Phone connected"
 msgstr "Handy verbunden"
 
+#: package/plugin/KFritzCorePlugin.cpp
+msgid "Caller ID · %1"
+msgstr "Anrufer-ID · %1"
+
 #~ msgid "Call back %1"
 #~ msgstr "Zurückrufen: %1"

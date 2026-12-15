@@ -10,6 +10,8 @@ MobileCallReceiver::MobileCallReceiver(QObject *parent):QObject(parent) {
     connect(&m_expiry,&QTimer::timeout,this,[this] {
         const auto keys=m_calls.keys();
         for (const auto &id:keys) if (m_clock.elapsed()-m_calls.value(id).seen>90000) { m_calls.remove(id); Q_EMIT callEnded(id); }
+        const qint64 now=m_clock.elapsed();
+        m_identities.removeIf([now](const auto &entry) { return now-entry.value()>30000; });
     });
     m_expiry.start();
 }
@@ -28,6 +30,7 @@ void MobileCallReceiver::restart() {
     // Abort in-flight challenges after key rotation or disabling the listener.
     for (QTcpSocket *socket:findChildren<QTcpSocket*>()) socket->abort();
     const auto ids=m_calls.keys();m_calls.clear();
+    m_identities.clear();
     for (const auto &id:ids) Q_EMIT callEnded(id);
     m_status=QStringLiteral("disabled");
     if (m_enabled) {
@@ -63,6 +66,13 @@ void MobileCallReceiver::accept() {
 bool MobileCallReceiver::process(const MobileMessage &m) {
     if (m.event==QLatin1String("TEST")) { Q_EMIT testMessage(m.label); return true; }
     const QString id=m.device+QLatin1Char('/')+m.call;
+    if (m.event==QLatin1String("CALLER_ID")) {
+        if (m_identities.contains(id)) return true;
+        if (m_identities.size()>=64) return false;
+        m_identities.insert(id,m_clock.elapsed());
+        Q_EMIT callerIdentified(id,m.name,m.number,m.label);
+        return true;
+    }
     if (m.event==QLatin1String("END")) { if (m_calls.remove(id)) Q_EMIT callEnded(id); return true; }
     if (!m_calls.contains(id)) {
         if (m_calls.size()>=32) return false;

@@ -64,6 +64,7 @@ public:
     Q_INVOKABLE void handleMobileCall(const QString &id, const QString &name, const QString &number, const QString &label);
     Q_INVOKABLE void updateMobileCall(const QString &id, const QString &name, const QString &number, const QString &label);
     Q_INVOKABLE void showMobileTest(const QString &label);
+    Q_INVOKABLE void showMobileCallerId(const QString &id, const QString &name, const QString &number, const QString &label);
     Q_INVOKABLE void clearMissedBadge();
 
     // Wipes the visible call history only — the FritzBox's own call list

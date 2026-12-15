@@ -127,6 +127,7 @@ PlasmoidItem {
         pairingKey: Plasmoid.configuration.MobileKey
         onIncomingCall: (id, name, number, label) => plugin.handleMobileCall(id, name, number, label)
         onCallerUpdated: (id, name, number, label) => plugin.updateMobileCall(id, name, number, label)
+        onCallerIdentified: (id, name, number, label) => plugin.showMobileCallerId(id, name, number, label)
         onTestMessage: label => plugin.showMobileTest(label)
         onCallEnded: id => { if (root.mobileOsdId === id) { callOsd.hide(); root.mobileOsdId = ""; } }
     }

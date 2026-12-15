@@ -31,6 +31,7 @@ Q_SIGNALS:
     void changed();
     void incomingCall(const QString &id,const QString &name,const QString &number,const QString &label);
     void callerUpdated(const QString &id,const QString &name,const QString &number,const QString &label);
+    void callerIdentified(const QString &id,const QString &name,const QString &number,const QString &label);
     void callEnded(const QString &id);
     void testMessage(const QString &label);
 private:
@@ -46,5 +47,6 @@ private:
     QElapsedTimer m_clock;
     QTimer m_expiry;
     QHash<QString,Call> m_calls;
+    QHash<QString,qint64> m_identities;
     int m_clients=0;
 };
