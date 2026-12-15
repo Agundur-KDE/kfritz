@@ -13,6 +13,29 @@ def osc(path):
     return subprocess.run(['osc', 'api', path], check=True, capture_output=True, timeout=60).stdout
 
 
+def source_service_ready(fetch, source):
+    service = ET.fromstring(fetch(source)).find('serviceinfo')
+    if service is None:
+        return False
+    status = service.get('code')
+    if status in {'failed', 'broken'}:
+        raise RuntimeError('OBS source service failed: ' + status)
+    return status == 'succeeded'
+
+
+def expanded_source(fetch, source):
+    # OBS can reject the expanded directory while its source service is running.
+    if not source_service_ready(fetch, source):
+        return None
+    try:
+        return ET.fromstring(fetch(source + '?expand=1'))
+    except subprocess.CalledProcessError:
+        # The service can restart after the status check above.
+        if not source_service_ready(fetch, source):
+            return None
+        raise
+
+
 def inspect_release(fetch, project, package, repository, arches, tag, commit):
     source = '/source/' + quote(project, safe=':') + '/' + quote(package, safe='')
     service = ET.fromstring(fetch(source + '/_service'))
@@ -20,8 +43,8 @@ def inspect_release(fetch, project, package, repository, arches, tag, commit):
                  for p in s.findall('param') if p.get('name') == 'revision']
     if revisions != [tag]:
         raise RuntimeError('OBS source service is not pinned to the release tag')
-    directory = ET.fromstring(fetch(source + '?expand=1'))
-    if directory.find('serviceinfo') is None or directory.find('serviceinfo').get('code') != 'succeeded':
+    directory = expanded_source(fetch, source)
+    if directory is None or directory.find('serviceinfo') is None or directory.find('serviceinfo').get('code') != 'succeeded':
         return None
     revision, source_md5 = directory.get('rev'), directory.get('srcmd5')
     if not revision or not source_md5:
@@ -55,8 +78,8 @@ def inspect_release(fetch, project, package, repository, arches, tag, commit):
             raise RuntimeError('OBS build version differs from the release tag')
         builds[arch] = dict(latest.attrib)
     # Catch a source update racing the per-architecture checks.
-    current = ET.fromstring(fetch(source + '?expand=1'))
-    if current.get('srcmd5') != source_md5 or current.get('rev') != revision:
+    current = expanded_source(fetch, source)
+    if current is None or current.get('srcmd5') != source_md5 or current.get('rev') != revision:
         return None
     return {'tag': tag, 'commit': commit, 'source_revision': revision, 'source_md5': source_md5, 'builds': builds}
 

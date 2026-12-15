@@ -1,3 +1,4 @@
+import subprocess
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
@@ -11,6 +12,8 @@ class ObsReleaseGateTest(unittest.TestCase):
         def fetch(path):
             if path.endswith('/_service'):
                 return b'<services><service name="obs_scm"><param name="revision">v0.5.0</param></service></services>'
+            if path == '/source/home:Agundur/KFritz':
+                return b'<directory><serviceinfo code="succeeded"/></directory>'
             if '.obsinfo?' in path:
                 return ('commit: ' + commit + '\n').encode()
             if '?expand=1' in path:
@@ -38,6 +41,30 @@ class ObsReleaseGateTest(unittest.TestCase):
     def test_package_failure_aborts(self):
         with self.assertRaisesRegex(RuntimeError, 'failed'):
             self.inspect(self.fetcher(status='failed'))
+
+    def test_running_source_service_does_not_read_expanded_directory(self):
+        fetch_ready = self.fetcher()
+
+        def fetch(path):
+            if path == '/source/home:Agundur/KFritz':
+                return b'<directory><serviceinfo code="running"/></directory>'
+            self.assertNotIn('?expand=1', path)
+            return fetch_ready(path)
+
+        self.assertIsNone(self.inspect(fetch))
+
+    def test_service_restart_during_expansion_is_retried_on_next_poll(self):
+        fetch_ready = self.fetcher()
+        statuses = iter([b'succeeded', b'running'])
+
+        def fetch(path):
+            if path == '/source/home:Agundur/KFritz':
+                return b'<directory><serviceinfo code="' + next(statuses) + b'"/></directory>'
+            if path.endswith('?expand=1'):
+                raise subprocess.CalledProcessError(1, ['osc', 'api', path])
+            return fetch_ready(path)
+
+        self.assertIsNone(self.inspect(fetch))
 
 
 if __name__ == '__main__':
