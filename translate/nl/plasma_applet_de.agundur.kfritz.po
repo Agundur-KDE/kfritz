@@ -398,3 +398,135 @@ msgstr "%1 (%2)"
 
 #~ msgid "Call back %1"
 #~ msgstr "Terugbellen: %1"
+
+#: package/contents/ui/configNetwork.qml
+msgid "Show status bar"
+msgstr "Statusbalk tonen"
+
+#: package/contents/ui/main.qml
+msgid "Scan to join guest Wi-Fi"
+msgstr "Scan om verbinding te maken met gastwifi"
+
+#: package/contents/ui/main.qml
+msgid "Close"
+msgstr "Sluiten"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi request failed"
+msgstr "Verzoek voor gastwifi mislukt"
+
+#: package/contents/ui/main.qml
+msgid "Internet online"
+msgstr "Internet verbonden"
+
+#: package/contents/ui/main.qml
+msgid "Internet offline"
+msgstr "Internet niet verbonden"
+
+#: package/contents/ui/main.qml
+msgid "Internet status unknown"
+msgstr "Internetstatus onbekend"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi on"
+msgstr "Gastwifi aan"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi off"
+msgstr "Gastwifi uit"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi unknown"
+msgstr "Gastwifi onbekend"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi off"
+msgstr "Gastwifi uitschakelen"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi on"
+msgstr "Gastwifi inschakelen"
+
+#: package/contents/ui/main.qml
+msgid "QR code"
+msgstr "QR-code"
+
+#: package/contents/ui/main.qml
+msgid "%1 Mbit/s"
+msgstr "%1 Mbit/s"
+
+#: package/contents/ui/main.qml
+msgid "Loading connection details…"
+msgstr "Verbindingsdetails laden…"
+
+#: package/contents/ui/main.qml
+msgid "Connection details unavailable"
+msgstr "Verbindingsdetails niet beschikbaar"
+
+#: package/contents/ui/main.qml
+msgid "Cable"
+msgstr "Kabel"
+
+#: package/contents/ui/main.qml
+msgid "Fiber"
+msgstr "Glasvezel"
+
+#: package/contents/ui/main.qml
+msgid "Connection type: %1"
+msgstr "Verbindingstype: %1"
+
+#: package/contents/ui/main.qml
+msgid "Physical link: %1"
+msgstr "Fysieke verbinding: %1"
+
+#: package/contents/ui/main.qml
+msgid "Up"
+msgstr "Verbonden"
+
+#: package/contents/ui/main.qml
+msgid "Down"
+msgstr "Niet verbonden"
+
+#: package/contents/ui/main.qml
+msgid "Current download/upload: %1 / %2"
+msgstr "Huidige download/upload: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Maximum download/upload: %1 / %2"
+msgstr "Maximale download/upload: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Connection duration: %1 h %2 min"
+msgstr "Verbindingsduur: %1 u %2 min"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv4: %1"
+msgstr "WAN-IPv4: %1"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv6: %1"
+msgstr "WAN-IPv6: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL profile: %1"
+msgstr "DSL-profiel: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL CRC errors: %1"
+msgstr "DSL-CRC-fouten: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile network: %1"
+msgstr "Mobiel netwerk: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile signal: %1 dBm"
+msgstr "Mobiel signaal: %1 dBm"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi"
+msgstr "Gastwifi"
+
+#: package/contents/ui/main.qml
+msgid "Check the FRITZ!Box connection and access permissions."
+msgstr "Controleer de verbinding met de FRITZ!Box en de toegangsrechten."

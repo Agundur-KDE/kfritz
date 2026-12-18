@@ -51,12 +51,12 @@ jobs:
           set -euxo pipefail
           mk-build-deps -i -r -t 'apt-get -y --no-install-recommends' debian/control
 
-      - name: Verify mobile protocol and receiver regressions
+      - name: Verify mobile protocol, receiver and WAN events
         run: |
           set -euo pipefail
           cmake -S . -B /tmp/kfritz-tests -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
-          cmake --build /tmp/kfritz-tests --target mobile_receiver_test --parallel 2
-          ctest --test-dir /tmp/kfritz-tests -R '^mobile_receiver$' --output-on-failure
+          cmake --build /tmp/kfritz-tests --target mobile_receiver_test wan_monitor_test --parallel 2
+          ctest --test-dir /tmp/kfritz-tests -R '^(mobile_receiver|wan_monitor)$' --output-on-failure
 
       - name: Build .deb (log via tee)
         env:

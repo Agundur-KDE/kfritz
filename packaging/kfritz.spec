@@ -25,6 +25,7 @@ BuildRequires:  kf6-knotifications-devel
 
 
 Requires:       plasma6-workspace
+Requires:       kf6-prison-imports
 
 %description
 KFritz is a KDE Plasma 6 Plasmoid that connects to your AVM FRITZ!Box and

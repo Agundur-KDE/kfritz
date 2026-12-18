@@ -13,6 +13,7 @@ import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import org.kde.prison as Prison
 
 PlasmoidItem {
     // Trennlinie unter dem Header
@@ -80,7 +81,178 @@ PlasmoidItem {
         plugin.setBlocklistPhonebooks(Plasmoid.configuration.BlocklistPhonebooks, Plasmoid.configuration.CountryCode);
     }
 
+    function configureStatusBar() {
+        desktopStatus.configure(Plasmoid.configuration.StatusBarEnabled, Plasmoid.configuration.Host,
+                                Plasmoid.configuration.Port, Plasmoid.configuration.Login, Plasmoid.configuration.Password);
+    }
+
+    readonly property string internetStatusText: desktopStatus.internetState === 1 ? i18n("Internet online") : desktopStatus.internetState === 0 ? i18n("Internet offline") : i18n("Internet status unknown")
+    readonly property string guestStatusText: desktopStatus.guestState === 1 ? i18n("Guest Wi-Fi on") : desktopStatus.guestState === 0 ? i18n("Guest Wi-Fi off") : i18n("Guest Wi-Fi unknown")
+    readonly property string guestToggleText: desktopStatus.guestState === 1 ? i18n("Turn guest Wi-Fi off") : i18n("Turn guest Wi-Fi on")
+    readonly property bool guestCanToggle: Plasmoid.configuration.StatusBarEnabled && desktopStatus.guestState >= 0 && !desktopStatus.busy
+    readonly property bool guestCanShowQr: guestCanToggle && desktopStatus.guestState === 1
+
+    function formatRate(bitsPerSecond) {
+        return i18n("%1 Mbit/s", (Number(bitsPerSecond) / 1000000).toLocaleString(Qt.locale(), 'f', 2));
+    }
+
+    readonly property string internetTooltip: {
+        const d = desktopStatus.internetDetails;
+        let lines = [root.internetStatusText];
+        if (d.accessType === undefined && Object.keys(d).length === 0) {
+            lines.push(desktopStatus.internetDetailsBusy ? i18n("Loading connection details…") : i18n("Connection details unavailable"));
+            return lines.join("\n");
+        }
+        if (d.accessType !== undefined) {
+            let type = d.accessType.replace("X_AVM-DE_", "");
+            if (type === "Cable") type = i18n("Cable");
+            if (type === "Fiber") type = i18n("Fiber");
+            lines.push(i18n("Connection type: %1", type));
+        }
+        if (d.linkStatus !== undefined)
+            lines.push(i18n("Physical link: %1", d.linkStatus === "Up" ? i18n("Up") : d.linkStatus === "Down" ? i18n("Down") : d.linkStatus));
+        if (d.receiveRate !== undefined && d.sendRate !== undefined)
+            lines.push(i18n("Current download/upload: %1 / %2", root.formatRate(Number(d.receiveRate) * 8), root.formatRate(Number(d.sendRate) * 8)));
+        if (d.maxDown !== undefined && d.maxUp !== undefined)
+            lines.push(i18n("Maximum download/upload: %1 / %2", root.formatRate(d.maxDown), root.formatRate(d.maxUp)));
+        if (d.uptime !== undefined) {
+            const seconds = Number(d.uptime);
+            lines.push(i18n("Connection duration: %1 h %2 min", Math.floor(seconds / 3600), Math.floor(seconds % 3600 / 60)));
+        }
+        if (d.ipv4 !== undefined) lines.push(i18n("WAN IPv4: %1", d.ipv4));
+        if (d.ipv6 !== undefined) lines.push(i18n("WAN IPv6: %1", d.ipv6));
+        if (d.dslProfile !== undefined) lines.push(i18n("DSL profile: %1", d.dslProfile));
+        if (d.crcErrors !== undefined) lines.push(i18n("DSL CRC errors: %1", d.crcErrors));
+        if (d.mobileTechnology !== undefined) lines.push(i18n("Mobile network: %1", d.mobileTechnology));
+        if (d.mobileSignal !== undefined) lines.push(i18n("Mobile signal: %1 dBm", d.mobileSignal));
+        return lines.join("\n");
+    }
+
+    StatusBar {
+        id: desktopStatus
+        onQrContentChanged: {
+            if (qrContent !== "") {
+                guestQrDialog.show();
+                guestQrDialog.raise();
+                guestQrDialog.requestActivate();
+            } else if (guestQrDialog.visible) {
+                guestQrDialog.close();
+            }
+        }
+        onOperationFailedChanged: {
+            if (operationFailed) {
+                guestErrorDialog.show();
+                guestErrorDialog.raise();
+                guestErrorDialog.requestActivate();
+            } else if (guestErrorDialog.visible) {
+                guestErrorDialog.close();
+            }
+        }
+    }
+
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: root.guestToggleText
+            icon.name: desktopStatus.guestState === 1 ? "network-wireless-offline" : "network-wireless"
+            visible: Plasmoid.configuration.StatusBarEnabled
+            enabled: root.guestCanToggle
+            onTriggered: desktopStatus.setGuestEnabled(desktopStatus.guestState === 0)
+        },
+        PlasmaCore.Action {
+            text: i18n("QR code")
+            icon.name: "view-barcode-qr"
+            visible: Plasmoid.configuration.StatusBarEnabled
+            enabled: root.guestCanShowQr
+            onTriggered: desktopStatus.requestQr()
+        }
+    ]
+
+    Window {
+        id: guestQrDialog
+        title: i18n("Guest Wi-Fi")
+        flags: Qt.Dialog
+        transientParent: null
+        color: Kirigami.Theme.backgroundColor
+        width: Math.max(280, qrHeading.implicitWidth + 32)
+        height: minimumHeight
+        minimumWidth: 280
+        minimumHeight: 216 + qrHeading.implicitHeight + qrCloseButton.implicitHeight
+                       + 2 * qrDialogLayout.spacing + 32
+        visible: false
+        onClosing: desktopStatus.clearQr()
+
+        ColumnLayout {
+            id: qrDialogLayout
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: Kirigami.Units.largeSpacing
+            Controls.Label {
+                id: qrHeading
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
+                text: i18n("Scan to join guest Wi-Fi")
+            }
+            Item {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumWidth: 216
+                Layout.minimumHeight: 216
+
+                Prison.Barcode {
+                    anchors.centerIn: parent
+                    width: Math.min(parent.width, parent.height)
+                    height: width
+                    barcodeType: Prison.Barcode.QRCode
+                    content: desktopStatus.qrContent
+                    foregroundColor: "black"
+                    backgroundColor: "white"
+                }
+            }
+            Controls.Button {
+                id: qrCloseButton
+                Layout.alignment: Qt.AlignHCenter
+                text: i18n("Close")
+                onClicked: guestQrDialog.close()
+            }
+        }
+    }
+
+    Window {
+        id: guestErrorDialog
+        title: i18n("Guest Wi-Fi")
+        flags: Qt.Dialog
+        transientParent: null
+        color: Kirigami.Theme.backgroundColor
+        width: 360
+        height: errorDialogLayout.implicitHeight + 32
+        visible: false
+
+        ColumnLayout {
+            id: errorDialogLayout
+            anchors.centerIn: parent
+            width: parent.width - 32
+            spacing: Kirigami.Units.largeSpacing
+            Controls.Label {
+                Layout.fillWidth: true
+                text: i18n("Guest Wi-Fi request failed")
+                wrapMode: Text.WordWrap
+            }
+            Controls.Label {
+                Layout.fillWidth: true
+                text: i18n("Check the FRITZ!Box connection and access permissions.")
+                wrapMode: Text.WordWrap
+            }
+            Controls.Button {
+                Layout.alignment: Qt.AlignRight
+                text: i18n("Close")
+                onClicked: guestErrorDialog.close()
+            }
+        }
+    }
+
     Component.onCompleted: {
+        configureStatusBar();
         plugin.setHost(Plasmoid.configuration.Host);
         plugin.setCredentials(Plasmoid.configuration.Host, Plasmoid.configuration.Port, Plasmoid.configuration.Login, Plasmoid.configuration.Password);
         plugin.connectToFritzBox();
@@ -138,6 +310,11 @@ PlasmoidItem {
 
     Connections {
         target: Plasmoid.configuration
+        function onStatusBarEnabledChanged() { root.configureStatusBar(); }
+        function onHostChanged() { root.configureStatusBar(); }
+        function onPortChanged() { root.configureStatusBar(); }
+        function onLoginChanged() { root.configureStatusBar(); }
+        function onPasswordChanged() { root.configureStatusBar(); }
         function onOsdEnabledChanged() {
             if (!Plasmoid.configuration.OsdEnabled)
                 callOsd.hide();
@@ -319,6 +496,63 @@ PlasmoidItem {
                 text: i18n("No calls yet")
             }
 
+        }
+
+        footer: ColumnLayout {
+            visible: Plasmoid.configuration.StatusBarEnabled
+            height: visible ? implicitHeight : 0
+            spacing: 0
+
+            Kirigami.Separator { Layout.fillWidth: true }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.margins: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.smallSpacing
+
+                Rectangle {
+                    Layout.preferredWidth: 10
+                    Layout.preferredHeight: 10
+                    radius: 5
+                    color: desktopStatus.internetState === 1 ? Kirigami.Theme.positiveTextColor : desktopStatus.internetState === 0 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
+                }
+                Controls.Label {
+                    text: root.internetStatusText
+                    font: Kirigami.Theme.smallFont
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
+                    Controls.ToolTip {
+                        id: internetTip
+                        text: root.internetTooltip
+                        visible: internetHover.hovered
+                        timeout: -1
+                        onVisibleChanged: desktopStatus.setInternetDetailsVisible(visible)
+                        contentItem: Controls.Label {
+                            text: internetTip.text
+                            textFormat: Text.PlainText
+                        }
+                    }
+                    HoverHandler { id: internetHover }
+                }
+                Controls.ToolButton {
+                    text: root.guestStatusText
+                    font: Kirigami.Theme.smallFont
+                    icon.name: desktopStatus.guestState === 1 ? "network-wireless" : "network-wireless-offline"
+                    enabled: root.guestCanToggle
+                    onClicked: desktopStatus.setGuestEnabled(desktopStatus.guestState === 0)
+                    Controls.ToolTip.visible: hovered
+                    Controls.ToolTip.text: root.guestToggleText
+                }
+                Controls.ToolButton {
+                    text: i18n("QR code")
+                    icon.name: "view-barcode-qr"
+                    display: Controls.AbstractButton.IconOnly
+                    enabled: root.guestCanShowQr
+                    onClicked: desktopStatus.requestQr()
+                    Controls.ToolTip.visible: hovered
+                    Controls.ToolTip.text: text
+                }
+            }
         }
 
         // Header-Bereich oben: Überschrift + Statuszeile (aus Kirigami Gallery übernommenes Muster)

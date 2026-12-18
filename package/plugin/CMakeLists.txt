@@ -12,6 +12,8 @@ target_sources(kfritzplugin PRIVATE
     MobileProtocol.cpp
     MobileCallReceiver.cpp
     CallOsd.cpp
+    StatusBar.cpp
+    WanMonitor.cpp
     FritzCallMonitor.cpp
     FritzPhonebookFetcher.cpp
     FritzSOAP.cpp
