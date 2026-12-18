@@ -173,31 +173,44 @@ PlasmoidItem {
         flags: Qt.Dialog
         transientParent: null
         color: Kirigami.Theme.backgroundColor
-        width: Math.max(280, qrDialogLayout.implicitWidth + 32)
-        height: qrDialogLayout.implicitHeight + 32
+        width: Math.max(280, qrHeading.implicitWidth + 32)
+        height: minimumHeight
         minimumWidth: 280
-        minimumHeight: qrDialogLayout.implicitHeight + 32
+        minimumHeight: 216 + qrHeading.implicitHeight + qrCloseButton.implicitHeight
+                       + 2 * qrDialogLayout.spacing + 32
         visible: false
         onClosing: desktopStatus.clearQr()
 
         ColumnLayout {
             id: qrDialogLayout
-            anchors.centerIn: parent
+            anchors.fill: parent
+            anchors.margins: 16
             spacing: Kirigami.Units.largeSpacing
             Controls.Label {
-                Layout.alignment: Qt.AlignHCenter
+                id: qrHeading
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.WordWrap
                 text: i18n("Scan to join guest Wi-Fi")
             }
-            Prison.Barcode {
-                Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: 216
-                Layout.preferredHeight: 216
-                barcodeType: Prison.Barcode.QRCode
-                content: desktopStatus.qrContent
-                foregroundColor: "black"
-                backgroundColor: "white"
+            Item {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumWidth: 216
+                Layout.minimumHeight: 216
+
+                Prison.Barcode {
+                    anchors.centerIn: parent
+                    width: Math.min(parent.width, parent.height)
+                    height: width
+                    barcodeType: Prison.Barcode.QRCode
+                    content: desktopStatus.qrContent
+                    foregroundColor: "black"
+                    backgroundColor: "white"
+                }
             }
             Controls.Button {
+                id: qrCloseButton
                 Layout.alignment: Qt.AlignHCenter
                 text: i18n("Close")
                 onClicked: guestQrDialog.close()
