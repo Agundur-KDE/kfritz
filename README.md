@@ -45,7 +45,7 @@ The new screenshots use a simulated FRITZ!Box with example callers, WAN
 addresses and guest Wi-Fi credentials.
 
 ![KFritz Notify](KFritzNotifications.png)
-![KFritz Plasmoid config](KFritz_Config.png)
+![KFritz phonebook configuration in English](KFritz_Config.png)
 
 ## What it does
 
