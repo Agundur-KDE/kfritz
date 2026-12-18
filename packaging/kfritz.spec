@@ -3,7 +3,7 @@
 %endif
 
 Name:           kfritz
-Version:        0.5.1
+Version:        0.6.0
 Release:        1%{?dist}
 Summary:        KDE Plasma 6 callmonitor plasmoid for the AVM FRITZ!Box
 
@@ -86,6 +86,12 @@ fi
 %{_datadir}/locale/*/LC_MESSAGES/plasma_applet_de.agundur.kfritz.mo
 
 %changelog
+* Fri Dec 18 2026 Alec <info@agundur.de> - 0.6.0
+- Add optional internet status and live connection diagnostics in the widget
+- Toggle guest Wi-Fi and display resizable QR codes with panel context actions
+- Add error dialogs, translations and KDE Prison QML runtime dependency
+- Keep local call monitoring available during an internet connection loss
+
 * Tue Dec 15 2026 Alec <info@agundur.de> - 0.5.1
 - Display encrypted ScreenRing caller ID separately from call status
 - Keep existing mobile alerts and pairing compatible

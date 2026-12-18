@@ -8,14 +8,14 @@
     ],
     "Name": "KFritz",
     "Icon": "call-incoming",
-    "Description": "A FritzBox callmonitor for your Desktop",
+    "Description": "FRITZ!Box call monitor, internet status and guest Wi-Fi",
     "Authors": [
       {
         "Email": "info@agundur.de",
         "Name": "Alec"
       }
     ],
-    "Version": "0.5.1",
+    "Version": "0.6.0",
     "License": "GPL-3.0-or-later",
     "Website": "https://github.com/Agundur-KDE/kfritz",
    "BugReportUrl": "mailto:info@agundur.de?subject=KFritz%20bug%20report"

@@ -2,10 +2,13 @@
 <component type="addon">
     <id>de.agundur.kfritz</id>
     <name>KFritz</name>
-    <summary>FritzBox Call Monitor Widget for KDE Plasma</summary>
+    <summary>FRITZ!Box call monitor, internet status and guest Wi-Fi for KDE Plasma</summary>
     <description>
         <p>
       KFritz is a KDE Plasma 6 Plasmoid that connects to your AVM Fritz!Box and displays real-time incoming calls. It shows the caller name and number, maintains a history of recent calls, and integrates with the KDE notification system for alerts.
+    </p>
+        <p>
+      An optional status bar provides internet status and connection diagnostics. Control guest Wi-Fi from the widget or its context menu, and display a resizable QR code for guest access.
     </p>
         <p>
       Developed for privacy-conscious users, KFritz uses the local TR-064 interface and stores no data in the cloud.
@@ -21,7 +24,7 @@
     <extends>org.kde.plasma.desktop</extends>
     <screenshots>
         <screenshot type="default">
-            <image>https://raw.githubusercontent.com/Agundur-KDE/kfritz/main/KFritz1.png</image>
+            <image>https://raw.githubusercontent.com/Agundur-KDE/kfritz/main/docs/screenshots/kfritz-status.png</image>
         </screenshot>
     </screenshots>
     <developer_name>Alec (Agundur)</developer_name>
@@ -30,6 +33,11 @@
         <id>plasma-applet-de.agundur.kfritz</id>
     </provides>
     <releases>
+        <release version="0.6.0" date="2026-12-18">
+            <description>
+                <p>Add an optional internet status bar with live connection diagnostics, guest Wi-Fi controls, resizable local QR codes and Plasma panel context actions. Includes error dialogs, improved local-network call monitoring and complete translations in all five shipped languages.</p>
+            </description>
+        </release>
         <release version="0.5.1" date="2026-12-15">
             <description>
                 <p>Display encrypted caller ID from compatible ScreenRing Phone builds in a separate notification and call-history entry. Caller details stay independent of ringing, answer, and end events.</p>

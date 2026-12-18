@@ -1,3 +1,12 @@
+kfritz (0.6.0-1) unstable; urgency=medium
+
+  * Add an optional internet status bar and live connection diagnostics.
+  * Control guest Wi-Fi and show resizable QR codes from the widget or panel.
+  * Add error dialogs, translations and KDE Prison QML runtime dependency.
+  * Keep local call monitoring available during an internet connection loss.
+
+ -- Agundur <info@agundur.de>  Fri, 18 Dec 2026 10:40:00 +0100
+
 kfritz (0.5.1-1) unstable; urgency=medium
 
   * Display encrypted ScreenRing caller ID separately from call status.
