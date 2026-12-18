@@ -1,7 +1,7 @@
 <div align="center">
   <img src="package/contents/icons/kfritz_icon_128x128.png" width="80" alt="KFritz logo">
   <h1>KFritz</h1>
-  <p>KDE Plasma 6 panel widget for your AVM FRITZ!Box call monitor.</p>
+  <p>KDE Plasma 6 widget for FRITZ!Box call monitoring, network status and guest Wi-Fi.</p>
   <a href="https://kde.org/de/">
     <img src="https://img.shields.io/badge/KDE_Plasma-6.1+-blue?style=flat&logo=kde" alt="KDE Plasma">
   </a>
@@ -19,7 +19,8 @@
 KFritz is a KDE Plasma 6 widget that connects to your AVM FRITZ!Box and
 shows real-time incoming calls: caller name and number, call history, and
 KDE notifications — with a sound, and quick actions to add unknown callers
-to your phonebook or block them.
+to your phonebook or block them. An optional status bar provides internet
+connection diagnostics and direct access to the FRITZ!Box guest Wi-Fi.
 
 *(FRITZ!Box is a popular router/modem brand in Germany and other parts of
 Europe, with built-in telephony features.)*
@@ -32,7 +33,17 @@ If KFritz is useful to you, [support continued KDE/Linux development through Git
 
 ## Visuals
 
-![KFritz Plasmoid](KFritz1.png)
+| Main window and network status | Internet diagnostics on hover |
+| --- | --- |
+| <img src="docs/screenshots/kfritz-status.png" alt="KFritz call history with internet status and guest Wi-Fi controls" width="400"> | <img src="docs/screenshots/kfritz-internet-details.png" alt="Internet connection tooltip with live rates, line capacity, uptime and WAN addresses" width="480"> |
+
+| Guest Wi-Fi QR dialog | Panel right-click menu |
+| --- | --- |
+| <img src="docs/screenshots/kfritz-guest-qr.png" alt="Resizable KFritz guest Wi-Fi QR code dialog" width="360"> | <img src="docs/screenshots/kfritz-context-menu.png" alt="KFritz panel context menu for enabling or disabling guest Wi-Fi and showing a QR code" width="400"> |
+
+The new screenshots use a simulated FRITZ!Box with example callers, WAN
+addresses and guest Wi-Fi credentials.
+
 ![KFritz Notify](KFritzNotifications.png)
 ![KFritz Plasmoid config](KFritz_Config.png)
 
@@ -63,11 +74,37 @@ If KFritz is useful to you, [support continued KDE/Linux development through Git
 - Optional call OSD above fullscreen applications on Plasma Wayland, with
   configurable font, text color and nine screen positions. The overlay accepts no input
   and disappears after eight seconds; blocked calls never trigger it.
+- **Internet status** at the bottom of the main widget. Hover over the indicator
+  for connection type, physical link status, current and maximum download/upload
+  rates, connection duration, WAN IPv4/IPv6 addresses, and model-specific DSL or
+  mobile diagnostics when the FRITZ!Box supplies them.
+- **Guest Wi-Fi controls** in the status bar and the panel widget's right-click
+  menu. Toggle the guest network and display a locally generated, resizable
+  QR code guests can scan with their phone. Failed operations open an error dialog.
 - Compact and full Plasma representations.
+
+### Network status and guest Wi-Fi
+
+The internet indicator reacts to local network changes and FRITZ!Box WAN
+events when UPnP event delivery is available. If events cannot be received,
+KFritz checks the WAN connection every five seconds. This works independently
+of the FRITZ!Box call monitor. Detailed network values refresh while you
+hover over the internet status label.
+
+The guest Wi-Fi button shows the current state and toggles the guest access
+point. When guest Wi-Fi is enabled, the QR button fetches the guest network's
+SSID and security settings over TR-064 and generates a QR code locally. Resize
+the dialog to enlarge the code while keeping it square. The same guest Wi-Fi
+actions are available by right-clicking KFritz in a Plasma panel.
+
+For a call-monitor-only setup, open **Configure KFritz → Network** and disable
+**Show status bar**. This also turns off the additional network-status queries
+and hides the guest Wi-Fi context actions.
 
 ## Requirements
 
 - KDE Plasma 6.1+, Qt ≥ 6.7, KDE Frameworks ≥ 6.10, LayerShellQt ≥ 6.1
+- KDE Prison QML module for guest Wi-Fi QR codes (included as a package dependency)
 - For landline alerts through a FRITZ!Box:
   - CallMonitor enabled (see below)
   - TR-064 enabled
@@ -139,10 +176,12 @@ FritzOS 7.57 and 8.03.
 
 ## FritzBox Setup
 
-KFritz uses two interfaces of the FRITZ!Box:
+KFritz uses three interfaces of the FRITZ!Box:
 - The CallMonitor on port 1012 for incoming call events
 - The TR-064 API for phonebook name resolution, blocklist checks, and
-  the "Add to Contacts"/"Add to Blocklist" actions
+  the "Add to Contacts"/"Add to Blocklist" actions, plus guest Wi-Fi controls
+- UPnP Internet Gateway Device (IGD) for WAN status events and read-only
+  connection diagnostics, if supported and enabled on the router
 
 ### Enable CallMonitor
 
@@ -167,9 +206,13 @@ Home Network › Network › Network Settings → "Allow access for applications
 
 System › FRITZ!Box Users → Add User:
 - Username: `kfritz` (recommended)
-- Permissions: **only** "Sprachnachrichten, Faxnachrichten, FRITZ!App Fon
-  und Anrufliste" ("Voice messages, faxes, FRITZ!App Fon and call list") —
-  don't grant "FRITZ!Box Settings", it's not needed and is full admin access.
+- For call monitoring and phonebooks, grant "Sprachnachrichten, Faxnachrichten,
+  FRITZ!App Fon und Anrufliste" ("Voice messages, faxes, FRITZ!App Fon and call list").
+- The optional guest Wi-Fi controls and QR code require permission to change
+  the guest access point and read its security settings. Depending on the
+  FRITZ!OS version and account type, this may require "FRITZ!Box Settings" or
+  appropriate app rights. Grant only the rights required by the features you use.
+  See the [FRITZ! TR-064 interface documentation](https://fritz.com/en/pages/interfaces).
 
 This user authenticates KFritz's TR-064 calls (phonebook download, blocklist
 checks, adding contacts). Run `./setup_test.sh` (see below) to verify the
@@ -180,7 +223,8 @@ permission is actually sufficient before filing a bug.
 Right-click the widget → Configure KFritz:
 
 - **Network**: Host (usually `192.168.178.1`), Port (`49000` default),
-  Username/Password (the dedicated user created above)
+  Username/Password (the dedicated user created above), and **Show status bar**
+  to enable or disable internet diagnostics and guest Wi-Fi controls
 - **Phonebook**: country code, then assign one or more downloaded
   phonebooks to the "Contacts" role (used for caller ID) and/or the
   "Blocklist" role (checked first on every call) — each role has one
