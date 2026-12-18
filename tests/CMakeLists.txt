@@ -20,3 +20,8 @@ target_compile_definitions(qml_registration_test PRIVATE QML_BUILD_PATH="${CMAKE
 add_dependencies(qml_registration_test kfritzplugin)
 add_test(NAME mobile_qml_registration COMMAND qml_registration_test)
 set_tests_properties(mobile_qml_registration PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(wan_monitor_test WanMonitorTest.cpp ../package/plugin/WanMonitor.cpp)
+target_include_directories(wan_monitor_test PRIVATE ../package/plugin)
+target_link_libraries(wan_monitor_test PRIVATE Qt6::Core Qt6::Network Qt6::Xml Qt6::Test)
+add_test(NAME wan_monitor COMMAND wan_monitor_test)

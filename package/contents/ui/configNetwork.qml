@@ -15,6 +15,8 @@ import org.kde.kirigami 2.20 as Kirigami
 import org.kde.kquickcontrols 2.0 as KQC
 
 KCM.SimpleKCM {
+    property bool cfg_StatusBarEnabled
+    property bool cfg_StatusBarEnabledDefault
     property int cfg_Port
     property int cfg_PortDefault
     property string cfg_Host
@@ -25,6 +27,12 @@ KCM.SimpleKCM {
     property string cfg_PasswordDefault
 
     Kirigami.FormLayout {
+        QtControls.CheckBox {
+            text: i18n("Show status bar")
+            checked: cfg_StatusBarEnabled
+            onToggled: cfg_StatusBarEnabled = checked
+        }
+
         QtControls.TextField {
             id: ipTextField
 

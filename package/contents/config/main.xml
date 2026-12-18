@@ -46,6 +46,9 @@
     <entry name="MobilePort" type="Int"><default>10123</default><min>1</min><max>65535</max></entry>
     <entry name="MobileKey" type="String"><default></default></entry>
   </group>
+  <group name="DesktopStatus">
+    <entry name="StatusBarEnabled" type="Bool"><default>true</default></entry>
+  </group>
   <group name="OSD">
     <entry name="OsdEnabled" type="Bool">
       <default>false</default>

@@ -64,7 +64,7 @@ void FritzCallMonitor::connectToFritzBox()
 
     // QNetworkInformation darf kein Hard-Stop sein
     if (auto *netInfo = QNetworkInformation::instance()) {
-        if (netInfo->reachability() < QNetworkInformation::Reachability::Online) {
+        if (netInfo->reachability() == QNetworkInformation::Reachability::Disconnected) {
             qDebug() << u"📡 Netzwerk offline – neuer Versuch in 10 Sekunden…"_s;
             QTimer::singleShot(10000, this, &FritzCallMonitor::connectToFritzBox);
             return;

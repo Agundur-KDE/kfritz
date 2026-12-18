@@ -400,3 +400,135 @@ msgstr "%1 (%2)"
 
 #~ msgid "Call back %1"
 #~ msgstr "Перезвонить %1"
+
+#: package/contents/ui/configNetwork.qml
+msgid "Show status bar"
+msgstr "Показывать строку состояния"
+
+#: package/contents/ui/main.qml
+msgid "Scan to join guest Wi-Fi"
+msgstr "Отсканируйте для подключения к гостевой сети Wi-Fi"
+
+#: package/contents/ui/main.qml
+msgid "Close"
+msgstr "Закрыть"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi request failed"
+msgstr "Ошибка запроса гостевой сети Wi-Fi"
+
+#: package/contents/ui/main.qml
+msgid "Internet online"
+msgstr "Интернет подключён"
+
+#: package/contents/ui/main.qml
+msgid "Internet offline"
+msgstr "Интернет отключён"
+
+#: package/contents/ui/main.qml
+msgid "Internet status unknown"
+msgstr "Состояние Интернета неизвестно"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi on"
+msgstr "Гостевая сеть Wi-Fi включена"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi off"
+msgstr "Гостевая сеть Wi-Fi выключена"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi unknown"
+msgstr "Состояние гостевой сети Wi-Fi неизвестно"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi off"
+msgstr "Выключить гостевую сеть Wi-Fi"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi on"
+msgstr "Включить гостевую сеть Wi-Fi"
+
+#: package/contents/ui/main.qml
+msgid "QR code"
+msgstr "QR-код"
+
+#: package/contents/ui/main.qml
+msgid "%1 Mbit/s"
+msgstr "%1 Мбит/с"
+
+#: package/contents/ui/main.qml
+msgid "Loading connection details…"
+msgstr "Загрузка сведений о подключении…"
+
+#: package/contents/ui/main.qml
+msgid "Connection details unavailable"
+msgstr "Сведения о подключении недоступны"
+
+#: package/contents/ui/main.qml
+msgid "Cable"
+msgstr "Кабель"
+
+#: package/contents/ui/main.qml
+msgid "Fiber"
+msgstr "Оптоволокно"
+
+#: package/contents/ui/main.qml
+msgid "Connection type: %1"
+msgstr "Тип подключения: %1"
+
+#: package/contents/ui/main.qml
+msgid "Physical link: %1"
+msgstr "Физическое соединение: %1"
+
+#: package/contents/ui/main.qml
+msgid "Up"
+msgstr "Подключено"
+
+#: package/contents/ui/main.qml
+msgid "Down"
+msgstr "Отключено"
+
+#: package/contents/ui/main.qml
+msgid "Current download/upload: %1 / %2"
+msgstr "Текущая скорость приёма/отправки: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Maximum download/upload: %1 / %2"
+msgstr "Максимальная скорость приёма/отправки: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Connection duration: %1 h %2 min"
+msgstr "Время подключения: %1 ч %2 мин"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv4: %1"
+msgstr "WAN IPv4: %1"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv6: %1"
+msgstr "WAN IPv6: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL profile: %1"
+msgstr "Профиль DSL: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL CRC errors: %1"
+msgstr "Ошибки CRC DSL: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile network: %1"
+msgstr "Мобильная сеть: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile signal: %1 dBm"
+msgstr "Мобильный сигнал: %1 дБм"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi"
+msgstr "Гостевая сеть Wi-Fi"
+
+#: package/contents/ui/main.qml
+msgid "Check the FRITZ!Box connection and access permissions."
+msgstr "Проверьте подключение к FRITZ!Box и права доступа."

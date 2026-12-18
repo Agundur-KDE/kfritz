@@ -381,3 +381,135 @@ msgstr ""
 #: package/plugin/KFritzCorePlugin.cpp:445
 msgid "%1 (%2)"
 msgstr ""
+
+#: package/contents/ui/configNetwork.qml
+msgid "Show status bar"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Scan to join guest Wi-Fi"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Close"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi request failed"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Internet online"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Internet offline"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Internet status unknown"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi on"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi off"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi unknown"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi off"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi on"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "QR code"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "%1 Mbit/s"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Loading connection details…"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Connection details unavailable"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Cable"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Fiber"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Connection type: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Physical link: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Up"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Down"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Current download/upload: %1 / %2"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Maximum download/upload: %1 / %2"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Connection duration: %1 h %2 min"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv4: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv6: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "DSL profile: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "DSL CRC errors: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Mobile network: %1"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Mobile signal: %1 dBm"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi"
+msgstr ""
+
+#: package/contents/ui/main.qml
+msgid "Check the FRITZ!Box connection and access permissions."
+msgstr ""

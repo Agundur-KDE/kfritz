@@ -399,3 +399,135 @@ msgstr "%1 (%2)"
 
 #~ msgid "Call back %1"
 #~ msgstr "Devolver llamada a %1"
+
+#: package/contents/ui/configNetwork.qml
+msgid "Show status bar"
+msgstr "Mostrar barra de estado"
+
+#: package/contents/ui/main.qml
+msgid "Scan to join guest Wi-Fi"
+msgstr "Escanea para conectarte a la red Wi-Fi de invitados"
+
+#: package/contents/ui/main.qml
+msgid "Close"
+msgstr "Cerrar"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi request failed"
+msgstr "Error al consultar la red Wi-Fi de invitados"
+
+#: package/contents/ui/main.qml
+msgid "Internet online"
+msgstr "Internet conectado"
+
+#: package/contents/ui/main.qml
+msgid "Internet offline"
+msgstr "Internet desconectado"
+
+#: package/contents/ui/main.qml
+msgid "Internet status unknown"
+msgstr "Estado de Internet desconocido"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi on"
+msgstr "Wi-Fi de invitados activada"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi off"
+msgstr "Wi-Fi de invitados desactivada"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi unknown"
+msgstr "Estado de Wi-Fi de invitados desconocido"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi off"
+msgstr "Desactivar Wi-Fi de invitados"
+
+#: package/contents/ui/main.qml
+msgid "Turn guest Wi-Fi on"
+msgstr "Activar Wi-Fi de invitados"
+
+#: package/contents/ui/main.qml
+msgid "QR code"
+msgstr "Código QR"
+
+#: package/contents/ui/main.qml
+msgid "%1 Mbit/s"
+msgstr "%1 Mbit/s"
+
+#: package/contents/ui/main.qml
+msgid "Loading connection details…"
+msgstr "Cargando detalles de la conexión…"
+
+#: package/contents/ui/main.qml
+msgid "Connection details unavailable"
+msgstr "Detalles de conexión no disponibles"
+
+#: package/contents/ui/main.qml
+msgid "Cable"
+msgstr "Cable"
+
+#: package/contents/ui/main.qml
+msgid "Fiber"
+msgstr "Fibra"
+
+#: package/contents/ui/main.qml
+msgid "Connection type: %1"
+msgstr "Tipo de conexión: %1"
+
+#: package/contents/ui/main.qml
+msgid "Physical link: %1"
+msgstr "Estado del enlace físico: %1"
+
+#: package/contents/ui/main.qml
+msgid "Up"
+msgstr "Conectado"
+
+#: package/contents/ui/main.qml
+msgid "Down"
+msgstr "Desconectado"
+
+#: package/contents/ui/main.qml
+msgid "Current download/upload: %1 / %2"
+msgstr "Descarga/subida actual: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Maximum download/upload: %1 / %2"
+msgstr "Descarga/subida máxima: %1 / %2"
+
+#: package/contents/ui/main.qml
+msgid "Connection duration: %1 h %2 min"
+msgstr "Duración de la conexión: %1 h %2 min"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv4: %1"
+msgstr "IPv4 WAN: %1"
+
+#: package/contents/ui/main.qml
+msgid "WAN IPv6: %1"
+msgstr "IPv6 WAN: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL profile: %1"
+msgstr "Perfil DSL: %1"
+
+#: package/contents/ui/main.qml
+msgid "DSL CRC errors: %1"
+msgstr "Errores CRC de DSL: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile network: %1"
+msgstr "Red móvil: %1"
+
+#: package/contents/ui/main.qml
+msgid "Mobile signal: %1 dBm"
+msgstr "Señal móvil: %1 dBm"
+
+#: package/contents/ui/main.qml
+msgid "Guest Wi-Fi"
+msgstr "Wi-Fi de invitados"
+
+#: package/contents/ui/main.qml
+msgid "Check the FRITZ!Box connection and access permissions."
+msgstr "Comprueba la conexión con FRITZ!Box y los permisos de acceso."
