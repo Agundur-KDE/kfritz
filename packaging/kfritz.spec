@@ -3,7 +3,7 @@
 %endif
 
 Name:           kfritz
-Version:        0.6.0
+Version:        0.6.1
 Release:        1%{?dist}
 Summary:        KDE Plasma 6 callmonitor plasmoid for the AVM FRITZ!Box
 
@@ -86,6 +86,10 @@ fi
 %{_datadir}/locale/*/LC_MESSAGES/plasma_applet_de.agundur.kfritz.mo
 
 %changelog
+* Sat Dec 19 2026 Alec <info@agundur.de> - 0.6.1
+- Apply changed FRITZ!Box credentials to the guest Wi-Fi controls immediately
+- Refresh the status bar backend when its network settings change
+
 * Fri Dec 18 2026 Alec <info@agundur.de> - 0.6.0
 - Add optional internet status and live connection diagnostics in the widget
 - Toggle guest Wi-Fi and display resizable QR codes with panel context actions

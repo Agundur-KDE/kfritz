@@ -33,6 +33,11 @@
         <id>plasma-applet-de.agundur.kfritz</id>
     </provides>
     <releases>
+        <release version="0.6.1" date="2026-12-19">
+            <description>
+                <p>Fix guest Wi-Fi controls remaining unavailable after FRITZ!Box credentials are entered or changed. Apply network settings and status bar changes immediately without restarting Plasma.</p>
+            </description>
+        </release>
         <release version="0.6.0" date="2026-12-18">
             <description>
                 <p>Add an optional internet status bar with live connection diagnostics, guest Wi-Fi controls, resizable local QR codes and Plasma panel context actions. Includes error dialogs, improved local-network call monitoring and complete translations in all five shipped languages.</p>

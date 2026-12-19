@@ -81,9 +81,21 @@ PlasmoidItem {
         plugin.setBlocklistPhonebooks(Plasmoid.configuration.BlocklistPhonebooks, Plasmoid.configuration.CountryCode);
     }
 
+    // Bind to the configuration values so changes in Plasma's property map
+    // reliably reach the backend. Coalesce changes made in one settings apply.
+    readonly property var statusBarConfiguration: ({
+        enabled: Plasmoid.configuration.StatusBarEnabled,
+        host: Plasmoid.configuration.Host,
+        port: Plasmoid.configuration.Port,
+        user: Plasmoid.configuration.Login,
+        password: Plasmoid.configuration.Password
+    })
+
+    onStatusBarConfigurationChanged: Qt.callLater(root.configureStatusBar)
+
     function configureStatusBar() {
-        desktopStatus.configure(Plasmoid.configuration.StatusBarEnabled, Plasmoid.configuration.Host,
-                                Plasmoid.configuration.Port, Plasmoid.configuration.Login, Plasmoid.configuration.Password);
+        const config = statusBarConfiguration;
+        desktopStatus.configure(config.enabled, config.host, config.port, config.user, config.password);
     }
 
     readonly property string internetStatusText: desktopStatus.internetState === 1 ? i18n("Internet online") : desktopStatus.internetState === 0 ? i18n("Internet offline") : i18n("Internet status unknown")
@@ -310,11 +322,6 @@ PlasmoidItem {
 
     Connections {
         target: Plasmoid.configuration
-        function onStatusBarEnabledChanged() { root.configureStatusBar(); }
-        function onHostChanged() { root.configureStatusBar(); }
-        function onPortChanged() { root.configureStatusBar(); }
-        function onLoginChanged() { root.configureStatusBar(); }
-        function onPasswordChanged() { root.configureStatusBar(); }
         function onOsdEnabledChanged() {
             if (!Plasmoid.configuration.OsdEnabled)
                 callOsd.hide();
