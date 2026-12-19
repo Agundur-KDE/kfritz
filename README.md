@@ -169,10 +169,13 @@ sudo make install
 
 ## Tested Hardware/Software
 
-FritzOS 7.57 and 8.03.
+- FRITZ!Box 6690 Cable
+- FRITZ!Box 6660 Cable
 
-🛒 [FRITZ!Box 6690 Cable](https://www.amazon.de/s?k=FRITZ%21Box+6690+Cable)
-🛒 [FRITZ!Box 6660 Cable](https://www.amazon.de/s?k=FRITZ%21Box+6660+Cable)
+Call monitoring was tested with FRITZ!OS 7.57 and 8.03. Internet status and
+guest Wi-Fi controls were tested on a FRITZ!Box 6690 Cable with FRITZ!OS 8.51.
+Network features require the appropriate TR-064 and UPnP interfaces and user
+permissions. Available features depend on the FRITZ!Box model and firmware.
 
 ## FritzBox Setup
 
