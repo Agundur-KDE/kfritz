@@ -9,7 +9,7 @@ Summary:        KDE Plasma 6 callmonitor plasmoid for the AVM FRITZ!Box
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/Agundur-KDE/kfritz
-
+Source0:        _service
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -23,6 +23,14 @@ BuildRequires:  kf6-kcoreaddons-devel
 BuildRequires:  kf6-ki18n-devel
 BuildRequires:  kf6-knotifications-devel
 
+# Runtime QML imports needed by the headless registration test.
+BuildRequires:  qt6-declarative-imports
+BuildRequires:  kf6-kcmutils-imports
+BuildRequires:  kf6-kdeclarative-imports
+BuildRequires:  kf6-kirigami-imports
+BuildRequires:  kf6-prison-imports
+BuildRequires:  libplasma6-components
+
 
 Requires:       plasma6-workspace
 Requires:       kf6-prison-imports
@@ -33,11 +41,13 @@ displays real-time incoming calls. It shows the caller name and number,
 maintains a history of recent calls, and integrates with the KDE
 notification system for alerts.
 
-Source0: _service
+# Generate matching debug packages even when the OBS debug flag is disabled.
+# Disable RPM's automatic package generation to avoid duplicate subpackages.
+%undefine _enable_debug_packages
+%debug_package
 
 %prep
-
-rm -rf ./*
+%setup -q -c -T
 
 shopt -s nullglob
 picked=""
@@ -64,6 +74,7 @@ fi
 %build
 %cmake \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DBUILD_TESTING=ON \
   -DCMAKE_INSTALL_PREFIX=%{_prefix} \
   -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
   -DKDE_INSTALL_QMLDIR=%{_qt6_qmldir} \
@@ -72,9 +83,12 @@ fi
 
 %install
 %cmake_install
+%find_lang plasma_applet_de.agundur.kfritz
 
+%check
+%ctest
 
-%files
+%files -f plasma_applet_de.agundur.kfritz.lang
 %license LICENSE*
 %doc README*
 %{_datadir}/plasma/plasmoids/de.agundur.kfritz/
@@ -83,7 +97,6 @@ fi
 %{_qt6_qmldir}/de/agundur/kfritz/
 %{_datadir}/knotifications6/kfritz.notifyrc
 %{_datadir}/metainfo/de.agundur.kfritz.appdata.xml
-%{_datadir}/locale/*/LC_MESSAGES/plasma_applet_de.agundur.kfritz.mo
 
 %changelog
 * Sat Dec 19 2026 Alec <info@agundur.de> - 0.6.1
@@ -151,8 +164,8 @@ fi
   Contacts/Blocklist feature
 
 * Wed Jul 08 2026 Alec <info@agundur.de> - 0.2.1
-- Fixed OBS build failure: %files was missing %dir declarations for
-  %{_qt6_qmldir}/de and .../de/agundur, so the RPM lint step flagged
+- Fixed OBS build failure: %%files was missing %%dir declarations for
+  %%{_qt6_qmldir}/de and .../de/agundur, so the RPM lint step flagged
   them as unowned directories
 
 * Wed Jul 08 2026 Alec <info@agundur.de> - 0.2.0
@@ -165,6 +178,6 @@ fi
   maintained by hand until now — spec had drifted to include unused
   BuildRequires like libcurl/libssh/libsystemd and was shipping raw
   plugin/*.cpp,*.h as installed data files)
-- Fixed %files to match the corrected CMake install rules (source files
+- Fixed %%files to match the corrected CMake install rules (source files
   no longer installed anywhere)
 - Pruned BuildRequires to what the plugin actually links against

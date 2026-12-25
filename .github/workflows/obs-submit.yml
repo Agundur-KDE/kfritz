@@ -125,13 +125,13 @@ jobs:
             --commit "${{ steps.ver.outputs.commit }}" \
             --timeout 1200
 
-      - name: Download RPMs
+      - name: Download RPMs and matching debug packages
         run: |
           set -euo pipefail
           cd obs-pkg
           mkdir -p ../rpms
-          osc getbinaries openSUSE_Tumbleweed x86_64 -d ../rpms
-          osc getbinaries openSUSE_Tumbleweed i586 -d ../rpms
+          osc getbinaries openSUSE_Tumbleweed x86_64 --debuginfo -d ../rpms
+          osc getbinaries openSUSE_Tumbleweed i586 --debuginfo -d ../rpms
           rm -f ../rpms/*.src.rpm ../rpms/_buildenv ../rpms/_statistics ../rpms/rpmlint.log
           ls -la ../rpms
 
