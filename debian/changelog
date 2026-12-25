@@ -1,3 +1,10 @@
+kfritz (0.6.2-1) unstable; urgency=medium
+
+  * Improve openSUSE RPM packaging with separate debug packages.
+  * Run automated package checks and support Plasma 6.4 QML syntax checks.
+
+ -- Agundur <info@agundur.de>  Fri, 25 Dec 2026 13:47:00 +0100
+
 kfritz (0.6.1-1) unstable; urgency=medium
 
   * Apply changed FRITZ!Box credentials to guest Wi-Fi controls immediately.
