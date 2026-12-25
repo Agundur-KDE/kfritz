@@ -4,6 +4,7 @@
 #include <QQmlComponent>
 #include <QQmlContext>
 #include <KLocalizedContext>
+#include <QStringList>
 #include <QTextStream>
 #include <memory>
 
@@ -15,7 +16,11 @@ int main(int argc,char **argv) {
     receiver.setData("import de.agundur.kfritz 0.1\nMobileCallReceiver { enabled: false }",QUrl());
     std::unique_ptr<QObject> object(receiver.create());
     if(!object) { for(const auto &e:receiver.errors())QTextStream(stderr)<<e.toString()<<Qt::endl;return 1; }
-    for(const QString &file:{QStringLiteral("configMobile.qml"),QStringLiteral("main.qml")}) {
+    QStringList qmlFiles{QStringLiteral("configMobile.qml")};
+#ifndef KFRITZ_PLASMA_HOST_REGISTERS_QML
+    qmlFiles.append(QStringLiteral("main.qml"));
+#endif
+    for(const QString &file : qmlFiles) {
         QQmlComponent component(&engine,QUrl::fromLocalFile(QString::fromUtf8(QML_SOURCE_PATH)+QLatin1Char('/')+file));
         if(component.isError()) {for(const auto &e:component.errors())QTextStream(stderr)<<e.toString()<<Qt::endl;return 2;}
     }

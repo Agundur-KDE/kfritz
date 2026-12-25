@@ -30,6 +30,7 @@ BuildRequires:  kf6-kdeclarative-imports
 BuildRequires:  kf6-kirigami-imports
 BuildRequires:  kf6-prison-imports
 BuildRequires:  libplasma6-components
+BuildRequires:  cmake(Plasma)
 
 
 Requires:       plasma6-workspace
